@@ -43,7 +43,8 @@
     "section": "仔细阅读 · 第 1 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2023%E5%B9%B412%E6%9C%88%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%20-%20%E7%AC%AC1%E5%A5%97.pdf",
     "numbers": "46–50",
-    "answers": "ABDCB"
+    "answers": "ABDCB",
+    "onlinePdf": "https://catteacher0515.github.io/cet4-download/papers/2023/12/cet4-2023-12-set-01.pdf"
   },
   {
     "date": "2023 年 12 月",
@@ -51,7 +52,8 @@
     "section": "仔细阅读 · 第 2 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2023%E5%B9%B412%E6%9C%88%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%20-%20%E7%AC%AC1%E5%A5%97.pdf",
     "numbers": "51–55",
-    "answers": "ADCCA"
+    "answers": "ADCCA",
+    "onlinePdf": "https://catteacher0515.github.io/cet4-download/papers/2023/12/cet4-2023-12-set-01.pdf"
   },
   {
     "date": "2024 年 6 月",
@@ -59,7 +61,8 @@
     "section": "仔细阅读 · 第 1 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2024%E5%B9%B46%E6%9C%88%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%EF%BC%88%E7%AC%AC%E4%B8%80%E5%A5%97%EF%BC%89_%20%E5%AE%8C%E6%95%B4%E7%89%88%E7%B2%BE%E6%8E%92.pdf",
     "numbers": "46–50",
-    "answers": "CBDAD"
+    "answers": "CBDAD",
+    "onlinePdf": "https://catteacher0515.github.io/cet4-download/papers/2024/06/cet4-2024-06-set-02.pdf"
   },
   {
     "date": "2024 年 6 月",
@@ -67,7 +70,8 @@
     "section": "仔细阅读 · 第 2 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2024%E5%B9%B46%E6%9C%88%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%EF%BC%88%E7%AC%AC%E4%B8%80%E5%A5%97%EF%BC%89_%20%E5%AE%8C%E6%95%B4%E7%89%88%E7%B2%BE%E6%8E%92.pdf",
     "numbers": "51–55",
-    "answers": "BCDAC"
+    "answers": "BCDAC",
+    "onlinePdf": "https://catteacher0515.github.io/cet4-download/papers/2024/06/cet4-2024-06-set-02.pdf"
   }
 ]}</script>
 <script>
@@ -152,6 +156,9 @@ function selectAnswer(options, current, label, update) {
   return select;
 }
 const choiceLetters = "ABCD";
+const loadedReadings = new Map();
+const paperLoads = new Map();
+const failedReadings = new Set();
 
 function parseReading(raw, item, wholePaper = false) {
   const source = raw.replace(/\r\n?/g, "\n").trim();
@@ -194,7 +201,7 @@ function parseReading(raw, item, wholePaper = false) {
   return { article, questions };
 }
 
-async function extractPdf(file) {
+async function extractPdf(file, pageRange) {
   const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/build/";
   const pdfjs = await import(base + "pdf.mjs");
   pdfjs.GlobalWorkerOptions.workerSrc = base + "pdf.worker.mjs";
@@ -202,19 +209,25 @@ async function extractPdf(file) {
   try {
     const pdf = await task.promise;
     const pages = [];
-    for (let n = 1; n <= pdf.numPages; n++) {
+    const [first, last] = pageRange ?? [1, pdf.numPages];
+    for (let n = first; n <= Math.min(last, pdf.numPages); n++) {
       const page = await pdf.getPage(n);
       const { items } = await page.getTextContent({ disableNormalization: true });
       let text = "";
       let previous = null;
       for (const part of items) {
         if (!("str" in part)) continue;
-        if (previous && Math.abs(part.transform[5] - previous.transform[5]) > 3 && !text.endsWith("\n")) {
+        const [, , , , x, y] = part.transform;
+        // A separate footer at the bottom identifies the publisher and page number.
+        if (pageRange && (!part.str || y < 30)) continue;
+        const newLine = previous && Math.abs(y - previous.transform[5]) > 3;
+        if (newLine && !text.endsWith("\n")) {
           text += "\n";
-        } else if (previous && !text.endsWith("\n") && part.transform[4] - previous.transform[4] - previous.width > 1.5) {
+        } else if (previous && !newLine && !text.endsWith("\n") && x - previous.transform[4] - previous.width > 1.5) {
           text += " ";
         }
-        text += part.str + (part.hasEOL ? "\n" : "");
+        if (pageRange && (!previous || newLine) && x >= 64 && x <= 68) text += "\n";
+        text += part.str + (!pageRange && part.hasEOL ? "\n" : "");
         previous = part;
       }
       pages.push(text);
@@ -225,12 +238,40 @@ async function extractPdf(file) {
   }
 }
 
+function loadPublishedReading(item, index, container) {
+  if (!paperLoads.has(item.onlinePdf)) {
+    const download = fetch(item.onlinePdf, { credentials: "omit", signal: AbortSignal.timeout(12000) })
+      .then(response => {
+        if (!response.ok) throw new Error("真题来源暂时不可用。");
+        return extractPdf(response, [6, 8]);
+      })
+      .catch(error => {
+        paperLoads.delete(item.onlinePdf);
+        throw error;
+      });
+    paperLoads.set(item.onlinePdf, download);
+  }
+
+  paperLoads.get(item.onlinePdf)
+    .then(text => {
+      const parsed = parseReading(text, item, true);
+      parsed.article = parsed.article.replace(/([^\n])\n(?=[^\n])/g, "$1 ");
+      loadedReadings.set(index, parsed);
+      if (container.isConnected) mainRender();
+    })
+    .catch(() => {
+      failedReadings.add(index);
+      if (container.isConnected) mainRender();
+    });
+}
+
 function renderReading(item, index, status, actions) {
   const reading = element("div", "reading-sequence");
-  const record = state.readingImports[index];
+  const manual = state.readingImports[index];
+  const record = manual ?? loadedReadings.get(index);
   const source = element("details", "panel reading-import");
-  source.open = !record;
-  source.append(element("summary", "", record ? "更换真题文字" : "导入本篇真题"));
+  source.open = !record && failedReadings.has(index);
+  source.append(element("summary", "", record ? "手动导入或更换题目" : "手动导入真题"));
   const label = element("label", "instruction", "粘贴文章和 5 道题的原文，保留题号以及 A–D 选项标记。");
   label.htmlFor = "reading-text";
   const text = element("textarea");
@@ -301,12 +342,25 @@ function renderReading(item, index, status, actions) {
       loadPdf.disabled = false;
     }
   });
-  controls.append(loadText, loadPdf, link("查看本套试卷来源 ↗", item.pdf));
+  controls.append(loadText, loadPdf, link("查看原先的试卷来源 ↗", item.pdf));
   source.append(label, text, controls, input, importStatus);
   if (!record) {
     status.remove();
     actions.remove();
-    reading.append(source);
+    const loading = element("div", "panel");
+    loading.setAttribute("role", "status");
+    if (failedReadings.has(index)) {
+      loading.append(element("p", "", "暂时无法从来源读取这篇真题。"));
+      loading.append(button("重新载入真题", () => {
+        failedReadings.delete(index);
+        paperLoads.delete(item.onlinePdf);
+        mainRender();
+      }));
+    } else {
+      loading.textContent = "正在读取文章和选择题…";
+      loadPublishedReading(item, index, reading);
+    }
+    reading.append(loading, source);
     return reading;
   }
 
@@ -316,6 +370,7 @@ function renderReading(item, index, status, actions) {
   heading.tabIndex = -1;
   article.append(heading, element("div", "reading-text eng", record.article));
   article.lastElementChild.lang = "en";
+  if (!manual) article.append(link("查看本篇来源 PDF ↗", item.onlinePdf));
   const quiz = element("section", "panel");
   quiz.append(element("h3", "", "第 " + item.numbers + " 题"));
   const key = "cet-original-" + index;
