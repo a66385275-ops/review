@@ -7,11 +7,20 @@
 <style>
 :root{color-scheme:light;--bg:#f1f4ed;--paper:#fffef9;--ink:#203328;--muted:#536459;--line:#d4ddd0;--accent:#216047;--soft:#e3efe4;--good:#205b39;--bad:#9a302d;--wrong:#fbece8;--radius:17px;--shadow:0 4px 16px #20332808}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,input,select,a{touch-action:manipulation}button,select{cursor:pointer}button,a,input,select,textarea,summary{outline-offset:3px}a{color:var(--accent)}:focus-visible{outline:2px solid #15794e}button:disabled{cursor:default;opacity:.45}button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:.6rem .9rem;min-height:42px}button:hover:not(:disabled){border-color:var(--accent)}.wrap{width:min(1160px,calc(100% - 42px));margin:auto}.mast{background:#dceadc;border-bottom:1px solid #c8d8c9}.mast .wrap{padding-top:35px}.mast h1{font-size:clamp(1.9rem,5vw,3.1rem);letter-spacing:-.044em;margin:0 0 .2rem;line-height:1.17}.mast p{margin:.45rem 0 22px;color:#3b5545}.tabs{display:flex;gap:7px}.tabs button{border-radius:12px 12px 0 0;border-bottom:0;min-height:48px;background:#ecf4eb;font-weight:650}.tabs button[aria-selected=true]{background:var(--bg);box-shadow:0 2px var(--bg);color:#174630}.main{padding:24px 0 50px}.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}.picker button{font-size:.9rem}.picker button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent)}.panel,.control{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(13px,2.5vw,24px)}.control{display:flex;gap:10px 18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 16px}.control h2{font-size:1.25rem;line-height:1.3;margin:0 0 4px}.status{color:var(--muted);font-size:.9rem}.status strong{color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:650}.quiet{font-size:.88rem;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}.stack>section+section{margin-top:16px}.panel h3{font-size:1.06rem;margin:0 0 .3rem}.instruction{color:var(--muted);font-size:.9rem;margin:.1rem 0 .65rem}.question{border-top:1px solid var(--line);padding:.8rem 0}.question:first-of-type{margin-top:.55rem}.question:last-child{padding-bottom:0}.qid{font:650 .83rem/1.45 system-ui,sans-serif;color:#275c42;display:inline-block;margin-right:.45rem}.eng{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;line-height:1.6}.matching-row{display:flex;gap:1rem;align-items:center;justify-content:space-between}.matching-row select{min-width:6rem}.deflist{list-style:none;padding:0;margin:.5rem 0}.deflist li{display:flex;gap:.45rem;padding:.28rem 0}.deflist .qid{min-width:1.2rem}.bank{display:flex;flex-wrap:wrap;gap:6px;margin:.7rem 0}.bank span{display:inline-block;background:var(--soft);color:#26533d;border-radius:18px;padding:.18rem .57rem;font-size:.92rem}.blank{padding:.14rem .35rem;width:clamp(8.8rem,38%,13rem);height:36px;border:1px solid #94ae9e;border-radius:7px;background:#fff;vertical-align:baseline;line-height:1.3}select{background:#fff;border:1px solid #94ae9e;border-radius:8px;padding:.35rem .5rem;min-height:40px;max-width:100%}.feedback{padding:.5rem .67rem;margin:.52rem 0 .1rem;border-radius:8px;background:var(--soft);color:var(--good);font-size:.88rem;overflow-wrap:anywhere}.feedback.bad{background:var(--wrong);color:var(--bad)}.cue{font-size:.85rem}.bottom-actions{margin:16px 0 0}.save-note{margin:18px 0 0;color:var(--muted);font-size:.83rem}.save-note:empty,[hidden]{display:none!important}@media(max-width:750px){.wrap{width:calc(100% - 22px)}.mast .wrap{padding-top:23px}.mast p{margin-bottom:16px}.main{padding-top:16px}.layout{grid-template-columns:1fr;gap:12px}.panel,.control{border-radius:13px}.tabs button{font-size:.9rem}.blank{width:9rem}.actions button{flex:1 0 auto}}
-.paper-sequence{display:grid;gap:16px;max-width:880px;margin:auto}
-.paper-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap;margin-bottom:.6rem}
-.paper-heading h3{margin:0}
-.paper-preview{display:block;width:100%;height:clamp(26rem,70vh,56rem);border:1px solid var(--line);border-radius:9px;background:#fff}
-@media(max-width:750px){.paper-preview{height:65vh}}
+.reading-sequence{display:grid;gap:16px}
+.reading-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.reading-columns>article{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:750px){.reading-columns{grid-template-columns:minmax(0,1fr)}.reading-columns>article{position:static;max-height:none;overflow:visible}}
+.reading-text{white-space:pre-line}
+.reading-import summary{cursor:pointer;font-weight:650}
+.reading-import label{display:block;margin-top:12px}
+.reading-import textarea{width:100%;padding:.7rem .8rem;border:1px solid #94ae9e;border-radius:8px;resize:vertical;margin-bottom:12px}
+.reading-import p:empty{display:none}
+.reading-question{border:0;min-width:0;margin:1.15rem 0;padding:0}
+.reading-question legend{font-weight:650;padding:0;margin-bottom:.35rem}
+.reading-option{display:flex;align-items:baseline;gap:.55rem;border:1px solid var(--line);border-radius:9px;padding:.4rem .65rem;margin:.35rem 0;cursor:pointer;background:#fff}
+.reading-option input{accent-color:var(--accent);flex:none;margin:0}
+.reading-option:has(input:checked){border-color:var(--accent);background:var(--soft)}
 </style>
 </head>
 <body>
@@ -33,44 +42,32 @@
     "set": "第 1 套",
     "section": "仔细阅读 · 第 1 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2023%E5%B9%B412%E6%9C%88%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%20-%20%E7%AC%AC1%E5%A5%97.pdf",
-    "passagePage": 9,
-    "passageTop": 542,
-    "questionPage": 10,
-    "questionTop": 360,
-    "numbers": "46–50"
+    "numbers": "46–50",
+    "answers": "ABDCB"
   },
   {
     "date": "2023 年 12 月",
     "set": "第 1 套",
     "section": "仔细阅读 · 第 2 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2023%E5%B9%B412%E6%9C%88%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%20-%20%E7%AC%AC1%E5%A5%97.pdf",
-    "passagePage": 11,
-    "passageTop": 175,
-    "questionPage": 12,
-    "questionTop": 112,
-    "numbers": "51–55"
+    "numbers": "51–55",
+    "answers": "ADCCA"
   },
   {
     "date": "2024 年 6 月",
     "set": "第 1 套",
     "section": "仔细阅读 · 第 1 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2024%E5%B9%B46%E6%9C%88%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%EF%BC%88%E7%AC%AC%E4%B8%80%E5%A5%97%EF%BC%89_%20%E5%AE%8C%E6%95%B4%E7%89%88%E7%B2%BE%E6%8E%92.pdf",
-    "passagePage": 9,
-    "passageTop": 472,
-    "questionPage": 10,
-    "questionTop": 332,
-    "numbers": "46–50"
+    "numbers": "46–50",
+    "answers": "CBDAD"
   },
   {
     "date": "2024 年 6 月",
     "set": "第 1 套",
     "section": "仔细阅读 · 第 2 篇",
     "pdf": "https://eol.nju.edu.cn/cet4/papers/2024%E5%B9%B46%E6%9C%88%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%EF%BC%88%E7%AC%AC%E4%B8%80%E5%A5%97%EF%BC%89_%20%E5%AE%8C%E6%95%B4%E7%89%88%E7%B2%BE%E6%8E%92.pdf",
-    "passagePage": 11,
-    "passageTop": 112,
-    "questionPage": 11,
-    "questionTop": 1037,
-    "numbers": "51–55"
+    "numbers": "51–55",
+    "answers": "BCDAC"
   }
 ]}</script>
 <script>
@@ -81,7 +78,7 @@ const host = document.getElementById("module");
 const saveNote = document.getElementById("save-note");
 const storageKey = "english-practice.v1";
 const tabs = [document.getElementById("tab-v"), document.getElementById("tab-r")];
-let state = { tab: 0, unit: 0, passage: 0, progress: {} };
+let state = { tab: 0, unit: 0, passage: 0, progress: {}, readingImports: {} };
 let durable = true;
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
@@ -106,8 +103,8 @@ function save() {
   } catch {
     durable = false;
   }
-  saveNote.textContent = state.tab === 1 ? "" : durable
-    ? "答题记录保存在当前浏览器。请用同一浏览器从原位置打开此文件。"
+  saveNote.textContent = durable
+    ? "答题记录保存在当前浏览器。"
     : "此浏览器未开放本地存储，关闭或刷新页面会丢失本次记录。";
 }
 function element(tag, cls, text) {
@@ -154,26 +151,243 @@ function selectAnswer(options, current, label, update) {
   select.addEventListener("change", () => update(select.value));
   return select;
 }
-function renderPaper(item) {
-  const sequence = element("div", "paper-sequence");
-  function paperPanel(label, page, top) {
-    const section = element("section", "panel");
-    const header = element("div", "paper-heading");
-    const url = item.pdf + "#page=" + page + "&view=FitH," + top;
-    header.append(element("h3", "", label), link("在新标签页打开 PDF ↗", url));
-    section.append(header);
-    if (navigator.pdfViewerEnabled !== false) {
-      const preview = element("iframe", "paper-preview");
-      preview.title = label + " · " + item.date + " · " + item.section;
-      preview.src = url + "&toolbar=0";
-      section.append(preview);
+const choiceLetters = "ABCD";
+
+function parseReading(raw, item, wholePaper = false) {
+  const source = raw.replace(/\r\n?/g, "\n").trim();
+  const [first, last] = item.numbers.split("–").map(Number);
+  const markers = [...source.matchAll(/^[^\S\n]*(4[6-9]|5[0-5])[.)）．、][^\S\n]*/gm)];
+  let offset = -1;
+  for (const [index, marker] of markers.entries()) {
+    if (Number(marker[1]) === first &&
+        markers.slice(index, index + 5).map(match => Number(match[1])).join(",") ===
+          Array.from({ length: 5 }, (_, n) => first + n).join(",")) {
+      offset = index;
+      break;
     }
-    return section;
+  }
+  if (offset === -1) throw new Error("没有找到第 " + first + "–" + last + " 题，请保留原题号。");
+
+  let article = source.slice(0, markers[offset].index);
+  const heading = first === 46 ? /^(?:Passage\s+(?:One|1))\s*$/gim : /^(?:Passage\s+(?:Two|2))\s*$/gim;
+  const lastHeading = [...article.matchAll(heading)].at(-1);
+  if (wholePaper && !lastHeading) throw new Error("没有找到本篇文章的标题。可以复制本篇文章和题目后粘贴导入。");
+  if (lastHeading) article = article.slice(lastHeading.index + lastHeading[0].length);
+  article = article.replace(/^\s*Questions\s+\d+\s+(?:to|[-–])\s+\d+\s+are based on the following passage[.:]?\s*/i, "").trim();
+  if (!article) throw new Error("请把文章原文放在第一道题前面。");
+
+  const questions = markers.slice(offset, offset + 5).map((marker, i) => {
+    const next = markers[offset + i + 1];
+    let text = source.slice(marker.index + marker[0].length, next?.index).trim();
+    text = text.split(/\n\s*(?:Passage\s+(?:One|Two|1|2)\b|Part\s+IV\b|四\s*[、.]\s*翻译|参考答案|Answer Key\b)/i, 1)[0];
+    const labels = [...text.matchAll(/(?:^|\s)([ABCD])(?:\)|\.|）|．|、)\s*/g)];
+    const labelsFound = labels.map(match => match[1]).sort().join("");
+    const stem = text.slice(0, labels[0]?.index).replace(/\s+/g, " ").trim();
+    if (!stem || labelsFound !== choiceLetters) throw new Error("第 " + marker[1] + " 题需要完整的题干和 A–D 四个选项。");
+    const options = {};
+    labels.forEach((label, j) => {
+      options[label[1]] = text.slice(label.index + label[0].length, labels[j + 1]?.index).replace(/\s+/g, " ").trim();
+    });
+    if (Object.values(options).some(option => !option)) throw new Error("第 " + marker[1] + " 题有空选项。");
+    return { number: Number(marker[1]), stem, options };
+  });
+  return { article, questions };
+}
+
+async function extractPdf(file) {
+  const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/build/";
+  const pdfjs = await import(base + "pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = base + "pdf.worker.mjs";
+  const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+  try {
+    const pdf = await task.promise;
+    const pages = [];
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const { items } = await page.getTextContent({ disableNormalization: true });
+      let text = "";
+      let previous = null;
+      for (const part of items) {
+        if (!("str" in part)) continue;
+        if (previous && Math.abs(part.transform[5] - previous.transform[5]) > 3 && !text.endsWith("\n")) {
+          text += "\n";
+        } else if (previous && !text.endsWith("\n") && part.transform[4] - previous.transform[4] - previous.width > 1.5) {
+          text += " ";
+        }
+        text += part.str + (part.hasEOL ? "\n" : "");
+        previous = part;
+      }
+      pages.push(text);
+    }
+    return pages.join("\n");
+  } finally {
+    await task.destroy();
+  }
+}
+
+function renderReading(item, index, status, actions) {
+  const reading = element("div", "reading-sequence");
+  const record = state.readingImports[index];
+  const source = element("details", "panel reading-import");
+  source.open = !record;
+  source.append(element("summary", "", record ? "更换真题文字" : "导入本篇真题"));
+  const label = element("label", "instruction", "粘贴文章和 5 道题的原文，保留题号以及 A–D 选项标记。");
+  label.htmlFor = "reading-text";
+  const text = element("textarea");
+  text.id = label.htmlFor;
+  text.rows = 8;
+  text.lang = "en";
+  text.spellcheck = false;
+  const importStatus = element("p", "instruction");
+  importStatus.id = "reading-import-status";
+  importStatus.setAttribute("role", "status");
+  const controls = element("div", "actions");
+  const input = element("input");
+  input.type = "file";
+  input.accept = "application/pdf,.pdf";
+  input.hidden = true;
+  input.setAttribute("aria-label", "选择可复制文字的真题 PDF");
+  const loadPdf = button("从本机 PDF 导入", () => input.click());
+
+  function install(parsed, also) {
+    const update = [{ index, data: parsed }, ...also];
+    for (const { index: target, data } of update) {
+      if (JSON.stringify(state.readingImports[target]) === JSON.stringify(data)) continue;
+      state.readingImports[target] = data;
+      delete state.progress["cet-original-" + target];
+    }
+    save();
+    mainRender("reading-article");
   }
 
-  sequence.append(paperPanel("阅读原文", item.passagePage, item.passageTop),
-    paperPanel("原题 · 第 " + item.numbers + " 题", item.questionPage, item.questionTop));
-  return sequence;
+  const loadText = button("开始做题", () => {
+    try {
+      install(parseReading(text.value, item), []);
+    } catch (error) {
+      importStatus.textContent = error.message;
+    }
+  }, "primary");
+
+  input.addEventListener("change", async () => {
+    const file = input.files[0];
+    input.value = "";
+    if (!file) return;
+    loadText.disabled = true;
+    loadPdf.disabled = true;
+    importStatus.textContent = "正在读取 PDF…";
+    try {
+      let original;
+      try {
+        original = await extractPdf(file);
+      } catch {
+        throw new Error("无法读取 PDF。请把文章和题目复制到上方文字框。");
+      }
+      if (!original.trim()) throw new Error("这份 PDF 没有可复制的文字。请粘贴文章和题目原文。");
+      const parsed = parseReading(original, item, true);
+      const otherIndex = cet.findIndex((paper, i) => i !== index && paper.date === item.date && paper.set === item.set);
+      const other = [];
+      if (otherIndex !== -1 && !state.readingImports[otherIndex]) {
+        try {
+          other.push({ index: otherIndex, data: parseReading(original, cet[otherIndex], true) });
+        } catch {
+          // A PDF may contain only the selected passage.
+        }
+      }
+      if (source.isConnected) install(parsed, other);
+    } catch (error) {
+      importStatus.textContent = error.message;
+    } finally {
+      loadText.disabled = false;
+      loadPdf.disabled = false;
+    }
+  });
+  controls.append(loadText, loadPdf, link("查看本套试卷来源 ↗", item.pdf));
+  source.append(label, text, controls, input, importStatus);
+  if (!record) {
+    status.remove();
+    actions.remove();
+    reading.append(source);
+    return reading;
+  }
+
+  const article = element("article", "panel");
+  const heading = element("h3", "", "阅读原文");
+  heading.id = "reading-article";
+  heading.tabIndex = -1;
+  article.append(heading, element("div", "reading-text eng", record.article));
+  article.lastElementChild.lang = "en";
+  const quiz = element("section", "panel");
+  quiz.append(element("h3", "", "第 " + item.numbers + " 题"));
+  const key = "cet-original-" + index;
+  const attempt = state.progress[key] ??= { answers: {}, checked: false };
+  const feedback = [];
+  const check = button("提交核对", () => {
+    attempt.checked = true;
+    refresh();
+    save();
+    status.scrollIntoView({ block: "nearest" });
+  }, "primary");
+  const bottomCheck = button("提交核对", () => check.click(), "primary");
+  const reset = button("重做本篇", () => {
+    if (!window.confirm("清空本篇已选答案？")) return;
+    delete state.progress[key];
+    save();
+    mainRender("reading-article");
+  });
+  actions.append(check, reset);
+
+  function refresh() {
+    const done = record.questions.filter(q => attempt.answers[q.number]).length;
+    const total = record.questions.length;
+    const correct = record.questions.filter((q, i) => attempt.answers[q.number] === item.answers[i]).length;
+    status.textContent = attempt.checked ? "答对 " + correct + " / " + total : "已作答 " + done + " / " + total;
+    reset.disabled = done === 0;
+    check.disabled = done === 0;
+    bottomCheck.disabled = check.disabled;
+    feedback.forEach((row, i) => {
+      const answer = item.answers[i];
+      const choice = attempt.answers[record.questions[i].number];
+      row.hidden = !attempt.checked;
+      row.classList.toggle("bad", choice !== answer);
+      row.textContent = choice === answer ? "正确" : (choice ? "正确选项 " + answer : "未作答 · 正确选项 " + answer);
+    });
+  }
+
+  for (const question of record.questions) {
+    const group = element("fieldset", "reading-question");
+    const legend = element("legend", "eng");
+    legend.append(element("span", "qid", String(question.number)), document.createTextNode(question.stem));
+    group.append(legend);
+    for (const letter of choiceLetters) {
+      const option = element("label", "reading-option eng");
+      const radio = element("input");
+      radio.type = "radio";
+      radio.name = "cet-" + question.number;
+      radio.value = letter;
+      radio.checked = attempt.answers[question.number] === letter;
+      radio.addEventListener("change", () => {
+        attempt.answers[question.number] = letter;
+        attempt.checked = false;
+        refresh();
+        save();
+      });
+      option.append(radio, element("strong", "", letter + ")"), document.createTextNode(question.options[letter]));
+      group.append(option);
+    }
+    group.lang = "en";
+    const result = element("p", "feedback");
+    result.lang = "zh-CN";
+    result.setAttribute("aria-live", "polite");
+    feedback.push(result);
+    group.append(result);
+    quiz.append(group);
+  }
+  quiz.append(bottomCheck);
+  refresh();
+  const columns = element("div", "reading-columns");
+  columns.append(article, quiz);
+  reading.append(columns, source);
+  return reading;
 }
 
 function mainRender(focusId) {
@@ -214,9 +428,7 @@ function mainRender(focusId) {
   bar.append(overview, topActions);
   host.append(bar);
   if (isReading) {
-    status.remove();
-    topActions.remove();
-    host.append(renderPaper(item));
+    host.append(renderReading(item, index, status, topActions));
     if (focusId) document.getElementById(focusId)?.focus();
     return;
   }
