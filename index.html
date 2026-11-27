@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英语练习册</title>
+<style>
+:root{color-scheme:light;--bg:#f1f4ed;--paper:#fffef9;--ink:#203328;--muted:#536459;--line:#d4ddd0;--accent:#216047;--soft:#e3efe4;--good:#205b39;--bad:#9a302d;--wrong:#fbece8;--radius:17px;--shadow:0 4px 16px #20332808}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,input,select,a{touch-action:manipulation}button,select{cursor:pointer}button,a,input,select,textarea,summary{outline-offset:3px}a{color:var(--accent)}:focus-visible{outline:2px solid #15794e}button:disabled{cursor:default;opacity:.45}button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:.6rem .9rem;min-height:42px}button:hover:not(:disabled){border-color:var(--accent)}.wrap{width:min(1160px,calc(100% - 42px));margin:auto}.mast{background:#dceadc;border-bottom:1px solid #c8d8c9}.mast .wrap{padding-top:35px}.mast h1{font-size:clamp(1.9rem,5vw,3.1rem);letter-spacing:-.044em;margin:0 0 .2rem;line-height:1.17}.mast p{margin:.45rem 0 22px;color:#3b5545}.tabs{display:flex;gap:7px}.tabs button{border-radius:12px 12px 0 0;border-bottom:0;min-height:48px;background:#ecf4eb;font-weight:650}.tabs button[aria-selected=true]{background:var(--bg);box-shadow:0 2px var(--bg);color:#174630}.main{padding:24px 0 50px}.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}.picker button{font-size:.9rem}.picker button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent)}.panel,.control{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(13px,2.5vw,24px)}.control{display:flex;gap:10px 18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 16px}.control h2{font-size:1.25rem;line-height:1.3;margin:0 0 4px}.status{color:var(--muted);font-size:.9rem}.status strong{color:var(--ink)}.actions,.readtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:650}.quiet,.notice{font-size:.88rem;color:var(--muted)}.notice{margin:0 0 13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}.stack>section+section{margin-top:16px}.panel h3{font-size:1.06rem;margin:0 0 .3rem}.instruction{color:var(--muted);font-size:.9rem;margin:.1rem 0 .65rem}.question{border-top:1px solid var(--line);padding:.8rem 0}.question:first-of-type{margin-top:.55rem}.question:last-child{padding-bottom:0}.qtext{margin:0 0 .35rem}.qid,.para-id{font:650 .83rem/1.45 system-ui,sans-serif;color:#275c42;display:inline-block;margin-right:.45rem}.eng,.reading p{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;line-height:1.6}.matching-row{display:flex;gap:1rem;align-items:center;justify-content:space-between}.matching-row select{min-width:6rem}.deflist{list-style:none;padding:0;margin:.5rem 0}.deflist li{display:flex;gap:.45rem;padding:.28rem 0}.deflist .qid{min-width:1.2rem}.bank{display:flex;flex-wrap:wrap;gap:6px;margin:.7rem 0}.bank span{display:inline-block;background:var(--soft);color:#26533d;border-radius:18px;padding:.18rem .57rem;font-size:.92rem}.blank{padding:.14rem .35rem;width:clamp(8.8rem,38%,13rem);height:36px;border:1px solid #94ae9e;border-radius:7px;background:#fff;vertical-align:baseline;line-height:1.3}select{background:#fff;border:1px solid #94ae9e;border-radius:8px;padding:.35rem .5rem;min-height:40px;max-width:100%}.feedback{padding:.5rem .67rem;margin:.52rem 0 .1rem;border-radius:8px;background:var(--soft);color:var(--good);font-size:.88rem;overflow-wrap:anywhere}.feedback.bad{background:var(--wrong);color:var(--bad)}.feedback button{min-height:0;padding:.12rem .45rem;margin-top:.4rem;background:transparent;border-color:currentColor;font-size:.78rem}.rc{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.reading{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-color:#aabfb0 transparent;overscroll-behavior:auto}.reading p{margin:.65rem 0;padding:.55rem .62rem;border:1px solid transparent;border-radius:9px;scroll-margin:10px;overflow-wrap:anywhere}.reading p.focus{background:#f3efd3;border-color:#dfd293}.reading .readtools{margin:.65rem 0}.reading button{font-size:.86rem}.reading .pastebox{margin:.5rem 0}.reading textarea{width:100%;display:block;padding:.55rem;border:1px solid #94ae9e;border-radius:8px;min-height:8rem;background:white;resize:vertical}.reading .pastebox>p{padding:0;font:inherit;font-size:.84rem}.cue{display:inline-block;font-size:.85rem}.choices{display:grid;gap:5px;margin-top:.35rem}.choices label{border:1px solid var(--line);background:#fff;border-radius:9px;display:flex;gap:.6rem;align-items:baseline;padding:.45rem .65rem;cursor:pointer}.choices label:has(:checked){border-color:#498166;background:#edf5ed}.choices input{accent-color:var(--accent);margin:.15rem 0;flex:none}.letter{font-weight:700;font-size:.9rem}.mode{display:flex;align-items:center;gap:.4rem;font-size:.86rem}.mode input{accent-color:var(--accent)}.bottom-actions{margin:16px 0 0}.backq{margin-top:8px}.save-note{margin:18px 0 0;color:var(--muted);font-size:.83rem}.save-note:empty,[hidden]{display:none!important}@media(max-width:750px){.wrap{width:calc(100% - 22px)}.mast .wrap{padding-top:23px}.mast p{margin-bottom:16px}.main{padding-top:16px}.layout,.rc{grid-template-columns:1fr;gap:12px}.reading{position:static;max-height:none;overflow:visible}.panel,.control{border-radius:13px}.tabs button{font-size:.9rem}.reading p{padding:.32rem .35rem}.blank{width:9rem}.actions button{flex:1 0 auto}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<h1>英语练习册</h1>
+<p>教材词汇 · 四级阅读</p>
+<nav class="tabs" role="tablist" aria-label="练习模块">
+<button type="button" role="tab" id="tab-v" aria-controls="module" aria-selected="true">教材词汇</button>
+<button type="button" role="tab" id="tab-r" aria-controls="module" aria-selected="false" tabindex="-1">四级阅读</button>
+</nav></div></header>
+<main class="main wrap">
+<section id="module" role="tabpanel" aria-labelledby="tab-v"></section>
+<p class="save-note" id="save-note"></p>
+<noscript>请在浏览器中启用 JavaScript 后打开这个文件。</noscript>
+</main>
+<script type="application/json" id="study-data">{"vocab":[{"unit":1,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["exotic","mitigate","susceptible","deteriorate","indigenous","fringe","aesthetic","heritage"],"definitions":[["A","the history, traditions and qualities that a country or society has had for many years and that are considered an important part of its character"],["B","concerning or characterized by an appreciation of beauty or good taste"],["C","being or from or characteristic of another place or part of the world"],["D","the outer edge of an area or a group"],["E","very likely to be influenced, harmed or affected by sb./sth."],["F","to make sth. less harmful, serious, etc."],["G","belonging to a particular place rather than coming to it from somewhere else"],["H","to become worse"]],"match":["C","F","E","H","G","D","B","A"],"fill":[{"prompt":"The area is home to a number of endangered animals, such as the western snowy plover, which have been harmed by the beach’s [[blank]] conditions.","answer":"deteriorating","explain":"修饰 conditions，用现在分词表示环境条件正在恶化。"},{"prompt":"Green spaces can help [[blank]] the effects of heat in cities.","answer":"mitigate","explain":"help 后可接动词原形。mitigate the effects 意为减轻影响。"},{"prompt":"New parks are being built on the southern [[blank]] of this city.","answer":"fringe","explain":"on the southern fringe 指城市南部边缘。"},{"prompt":"Climate change is seen as a key driver of forest fires with the rising temperatures creating the drier conditions that make trees [[blank]] to burning.","answer":"susceptible","explain":"susceptible to 表示容易受到某种影响。"},{"prompt":"At least a quarter of the world’s land area is owned, managed, used or occupied by [[blank]] peoples. While nature in these areas is degrading less quickly than in others, the impact of climate and ecosystem change has a direct impact on local livelihoods.","answer":"indigenous","explain":"indigenous peoples 指原住民族群。"},{"prompt":"Biosafety and biosecurity management will be strengthened, and efforts will be made to prevent and treat harm caused by invasions of [[blank]] species.","answer":"exotic","explain":"exotic species 指外来物种。"}],"meanings":["外来的；异域的","减轻危害或严重程度","容易受影响或伤害的","恶化；变差","本地的；原生的","边缘；外围","审美的","遗产；传统"]},{"unit":2,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in each blank with one word chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["excel","optimize","simultaneous","nascent","optimum","fertile","deploy","extract"],"definitions":[["A","to use something or someone, especially in an effective way"],["B","productive"],["C","to be good at"],["D","to make the best use of"],["E","happening at the same time"],["F","coming in to exist"],["G","to draw forth (as by research)"],["H","the most effective possible in a particular situation"]],"match":["C","D","E","F","H","B","A","G"],"fill":[{"prompt":"Organic farmers don’t put chemicals into the soil, but keep it [[blank]] by growing clover and adding manure.","answer":"fertile","explain":"keep it fertile 表示使土壤保持肥沃，形容词作宾语补足语。"},{"prompt":"Indeed, the shift to electric trucks is still in its [[blank]] stages in this village.","answer":"nascent","explain":"nascent stages 指发展初期。"},{"prompt":"The new system will [[blank]] the efficiency with which water is used.","answer":"optimize","explain":"will 后用原形。optimize the efficiency 表示优化效率。"},{"prompt":"Investigators were able to [[blank]] useful information from the company’s financial records.","answer":"extract","explain":"extract information from 表示从资料中提取信息。"},{"prompt":"As a child, James Cameron [[blank]] in academics and helped run the household.","answer":"excelled","explain":"As a child 指过去，用 excelled。excel in 表示擅长。"},{"prompt":"Both campaigns are [[blank]] volunteers to the cities to encourage people to vote.","answer":"deploying","explain":"are deploying 是现在进行时，表示正在调派志愿者。"},{"prompt":"The plan calls for two [[blank]] firework displays — one on the north end and the other on the south end of the town.","answer":"simultaneous","explain":"修饰两场烟花表演，说明它们同时举行。"}],"meanings":["擅长；表现出色","优化；使效用最大","同时发生的","初生的；刚起步的","在特定条件下最优的","肥沃的；有生产力的","调配；部署","提取；获取"]},{"unit":3,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["conceal","reinforce","severity","align","fragility","holistic","resilient","static"],"definitions":[["A","characterized by a lack of movement, animation or progression"],["B","of the whole"],["C","to prevent from being known or noticed"],["D","being able to withstand or recover quickly from difficult conditions"],["E","to strengthen by additional assistance, material or support"],["F","the condition of being very bad, serious or unpleasant"],["G","to bring into agreement"],["H","the quality of being easily broken or damaged"]],"match":["C","E","F","G","H","B","D","A"],"fill":[{"prompt":"She is [[blank]] with other senators to oppose his nomination.","answer":"aligning","explain":"be aligning with 表示正在与其他人结成一致立场。"},{"prompt":"The bad weather forecast only [[blank]] our decision to leave early tomorrow.","answer":"reinforces","explain":"主语是单数 forecast，用 reinforces，表示进一步坚定决定。"},{"prompt":"The angel vine is a [[blank]] plant that will thrive in bright light.","answer":"resilient","explain":"修饰 plant，表示这种植物适应性强。"},{"prompt":"The growing focus on mental health has made our [[blank]] more acceptable to discuss and acknowledge publicly.","answer":"fragility","explain":"our 后接名词 fragility，指人的脆弱。"},{"prompt":"By taking a [[blank]] approach to health, we can achieve balance and harmony in our lives and improve our overall well-being.","answer":"holistic","explain":"a holistic approach 表示从整体入手的方法。"},{"prompt":"In the film, Stacy [[blank]] the secret of her true identity from her father.","answer":"conceals","explain":"叙述电影情节用一般现在时，Stacy 作主语用 conceals。"},{"prompt":"Due to the [[blank]] of their child’s disability, some parents are unable to work outside the home.","answer":"severity","explain":"the severity of 指严重程度。"},{"prompt":"There is no reason textbooks should remain [[blank]] while so many other aspects of education are going digital, online and social.","answer":"static","explain":"remain 后接形容词，表示教材保持不变。"}],"meanings":["掩盖；隐瞒","加强；巩固","严重程度","使一致；与……站在一起","脆弱性","从整体考虑的","有韧性的；恢复力强的","静止的；不变的"]},{"unit":4,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["mortality","morbidity","stunt","equitable","perishable","segregate","maternal","imperative"],"definitions":[["A","to hinder normal growth, development"],["B","relating to, belonging to a mother"],["C","to set apart from the rest or from each other"],["D","the proportion of deaths to population"],["E","of vital importance"],["F","fair and impartial"],["G","the fact of having a particular disease"],["H","liable to spoil or decay"]],"match":["D","G","A","F","H","C","B","E"],"fill":[{"prompt":"The species is known to feed on 70 different plant species, causing damage and [[blank]] growth.","answer":"stunting","explain":"与 causing 并列，用 stunting，表示阻碍生长。"},{"prompt":"Doctors are concerned about the effects of the drug on [[blank]] health.","answer":"maternal","explain":"maternal health 指孕产妇健康。"},{"prompt":"In terms of cancer [[blank]], the overall data on cancer deaths is holding steady — a good sign.","answer":"mortality","explain":"后文说的是死亡数据，cancer mortality 指癌症死亡率。"},{"prompt":"At many stores and in the beauty aisles, curly hair products seemed to be [[blank]] from other products that cater to people with straight hair.","answer":"segregated","explain":"be segregated from 表示被分开摆放。"},{"prompt":"Of all the mental illnesses, this kind of illness has the highest [[blank]] rate.","answer":"morbidity","explain":"morbidity rate 指发病率或患病率，与死亡率有别。"},{"prompt":"This is meaningful progress towards a more just and [[blank]] tax system for the state.","answer":"equitable","explain":"与 just 并列，用形容词 equitable，表示公平。"}],"meanings":["死亡率","患病情况；发病情况","阻碍正常生长","公平的","容易变质的","隔离；分开","母亲的；孕产妇的","极其重要的；必要的"]},{"unit":5,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["proxy","terrestrial","gradient","modulate","mitigation","variable","underpin","partition"],"definitions":[["A","relating to the Earth"],["B","a reduction in how unpleasant, serious, etc. sth. is"],["C","to give support, strength, or a basic structure to sth."],["D","separating one from another"],["E","something that you use to represent sth. else that you are trying to measure or calculate"],["F","a factor that can change in quality, quantity, or size"],["G","the rate at which temperature, pressure, etc. changes, or increases and decreases, between one region and another"],["H","to change sth. so that it is more suitable for a particular situation"]],"match":["E","A","G","H","B","F","C","D"],"fill":[{"prompt":"Associations between [[blank]] were assessed using cross-tabulation methods.","answer":"variables","explain":"交叉表分析多个变量之间的关联，因此用复数 variables。"},{"prompt":"The best disaster [[blank]] is a good warning system and a ban on building homes in risky areas.","answer":"mitigation","explain":"disaster mitigation 指减轻灾害影响。"},{"prompt":"Falling unemployment was likely to [[blank]] consumer confidence.","answer":"underpin","explain":"likely to 后用原形，underpin confidence 表示支撑信心。"},{"prompt":"Teachers [[blank]] the way they work in response to their students’ needs.","answer":"modulate","explain":"教师根据学生需要调整方式，用 modulate。"},{"prompt":"The number of patients on a doctor’s list was seen as a good [[blank]] for assessing how hard they work.","answer":"proxy","explain":"用患者人数间接衡量工作量，proxy 指替代指标。"}],"meanings":["替代指标；代理量","地球的；陆地的","梯度；变化率","调节","减轻；缓解","变量；可变因素","支撑；为……提供基础","分隔；划分"]},{"unit":6,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["eradicate","envision","blockade","reciprocate","eligible","exempt","convene","rejuvenation","paradigm","prioritize"],"definitions":[["A","the situation in which a country or place is surrounded by soldiers or ships to stop people or goods from going in or out"],["B","to imagine or expect sth. to happen, appear, etc."],["C","to excuse sb. or sth. from a duty, payment, etc."],["D","having the necessary qualities or satisfying the necessary conditions"],["E","to get rid of or destroy sth. bad"],["F","the act or proess of making an organizaiotnor system more effective by introducing new methods, ideas or people"],["G","to do or give sth., because sth. similar has been done or given to you"],["H","to decide which of a group of things are the most important so that you can deal with them first"],["I","to bring together a group of people for a meeting"],["J","a model of sth., or a very clear and typical example of sth."]],"match":["E","B","A","G","D","C","I","F","J","H"],"fill":[{"prompt":"Having a good grasp of the issues and knowing how to [[blank]] are essential when it comes to decision-making.","answer":"prioritize","explain":"how to 后用原形，prioritize 指确定哪些事项先处理。"},{"prompt":"Once you’re employed here, you’ll be [[blank]] for medical benefits.","answer":"eligible","explain":"be eligible for 表示有资格享受某项福利。"},{"prompt":"We invited them to dinner and a week later they [[blank]].","answer":"reciprocated","explain":"对方回请属于 reciprocate；a week later 指过去，用 reciprocated。"},{"prompt":"The disease that once claimed millions of lives has now been [[blank]].","answer":"eradicated","explain":"has been 后接过去分词，表示疾病已被根除。"},{"prompt":"Small businesses have been [[blank]] from the tax increase.","answer":"exempted","explain":"be exempted from 表示被免除。"},{"prompt":"Some of these educators are hoping to produce a change in the current cultural [[blank]].","answer":"paradigm(s)","explain":"cultural paradigm 指文化范式。平台以 paradigm(s) 标注，本题两种形式均计分。"},{"prompt":"The prime minister [[blank]] a meeting of his cabinet to discuss the matter.","answer":"convened","explain":"convene a meeting 意为召集会议。这里叙述过去，用 convened。"},{"prompt":"The candidate [[blank]] the nation relying increasingly on renewable sources of energy.","answer":"envisions","explain":"主语 the candidate 是单数，一般现在时用 envisions。"}],"meanings":["根除；消灭","设想；展望","封锁","回报；以同样方式回应","符合条件的","免除","召集会议","复兴；使恢复活力","范式；典型模式","确定优先顺序"]},{"unit":7,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["afforestation","prevalent","inevitable","ubiquitous","temperate","intervene","legislative","envisage","catastrophic","inadvertent"],"definitions":[["A","not extreme; within a middle range"],["B","to imagine what will happen in the future"],["C","unable to be avoided or prevented"],["D","the conversion of bare or cultivated land into a forest"],["E","relating to laws or the making of laws"],["F","generally or widely accepted, practiced, or favored"],["G","unintentional"],["H","causing sudden and very great harm or destruction"],["I","existing or being everywhere at the same time"],["J","to interfere with the outcome or course, especially of a condition or process (as to prevent harm or improve functioning)"]],"match":["D","F","C","I","A","J","E","B","H","G"],"fill":[{"prompt":"An unchecked increase in the use of fossil fuels could have [[blank]] results for the planet.","answer":"catastrophic","explain":"修饰 results，表示会带来灾难性后果。"},{"prompt":"Within [[blank]] and boreal forests, trees and shrubs that drop their leaves are called deciduous plants; they include groups such as aspens, cottonwoods, maples and oaks.","answer":"temperate","explain":"temperate forests 指温带森林。"},{"prompt":"Looking into the future, we [[blank]] high-quality Belt and Road cooperation in enhancing connectivity by promoting development policy synergy, infrastructure development, unimpeded trade, financial cooperation and people-to-people bond.","answer":"envisage","explain":"envisage 表示设想未来，主语 we 搭配原形。"},{"prompt":"The scientists said microplastic pollution was now [[blank]] across the planet, making human exposure unavoidable.","answer":"ubiquitous","explain":"across the planet 和 unavoidable 指向无处不在，用 ubiquitous。"},{"prompt":"In some severely degraded ecosystems, as mines, it may be critical to [[blank]] to minimize short-term acute threats to human health.","answer":"intervene","explain":"it may be critical to intervene 表示有必要介入。"}],"meanings":["造林","普遍的；盛行的","不可避免的","无处不在的","温和的；温带的","介入；干预","立法的","设想；展望","灾难性的","无意的"]},{"unit":8,"matchInstruction":"Match each word with its possible explanation.","fillInstruction":"Fill in the blanks with the words chosen from the column of “Words” in Exercise 1. Change the form where necessary.","bank":["render","feasible","pinpoint","blast","biomass","facilitate"],"definitions":[["A","capable of being used or dealt with successfully"],["B","the amount of living matter (as in a unit area or volume of habitat)"],["C","to fix, determine, or identify with precision"],["D","to help bring (sth.) about"],["E","to cause sb. or sth. to be in a particular state"],["F","to hit vigorously and effectively"]],"match":["E","A","C","F","B","D"],"fill":[{"prompt":"China organized the fourth national survey on Traditional Chinese Medicine (TCM) resources in 2018, and [[blank]] the genetic affiliation and distribution of over 13,000 varieties, including 3,150 varieties unique to China.","answer":"pinpointed","explain":"与 organized 并列，用过去式 pinpointed，表示精确查明。"},{"prompt":"The Chinese government has consistently implemented crucial measures to [[blank]] smoother access to capital markets and credit for clean technology manufacturing companies.","answer":"facilitate","explain":"to 后用原形，facilitate 指为融资提供便利。"},{"prompt":"It’s [[blank]] to complete the environment assessment report by the end of this month if we allocate enough staff to the project.","answer":"feasible","explain":"It’s feasible to 表示做某事是可行的。"},{"prompt":"UN development experts said on Tuesday that 1.5 million people were [[blank]] homeless in the south of that country, where at least 500,000 new homes would need to be built.","answer":"rendered","explain":"were rendered homeless 表示被迫无家可归。"},{"prompt":"The skilled workers used high-powered dynamite to [[blank]] through the dense, hard rock and clear a crucial path for the new railway line.","answer":"blast","explain":"blast through 表示用爆破打通。"},{"prompt":"This approach allows accurate real-time monitoring of changes in biofilm, [[blank]], and metabolism, in response to environmental fluctuations.","answer":"biomass","explain":"与 biofilm 和 metabolism 并列，biomass 指生物量。"}],"meanings":["使……处于某种状态","可行的","精确确定；查明","猛击；用爆破开路","生物量","促进；使更容易"]}],"cet":[{"date":"2023 年 12 月","set":"第 1 套","title":"The pressure to look busy","section":"仔细阅读 · 第 1 篇","url":"https://eol.nju.edu.cn/cet4/papers/2023%E5%B9%B412%E6%9C%88%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%20-%20%E7%AC%AC1%E5%A5%97.pdf","key":"https://english-exam.lazynote.cn/cet4/sections/2023-12-1/part3-section-c-1/","start":46,"p":["When asked how life is going, the writer often replies that there's a lot to do. The answer can reflect a real workload, but it also echoes the language the writer associates with people who are important or have advanced at work. Long hours and skipping holidays do not guarantee better work or promotion.","A 2016 project by researchers at three American universities examined why a crowded schedule can signal prestige. This association was stronger among people who believed that effort could improve their standing in society.","Meetings and unread messages can make someone look influential. The resulting pressure makes it harder to draw a line between a job and the rest of life. In one study, around 20 percent of very engaged staff were vulnerable to burnout.","The writer would like to change how people talk about time away. A message that apologetically mentions poor access to email can suggest some obstacle is preventing the sender from working. Time away deserves to be treated as a legitimate choice.","The writer's group built a free tool to help people say clearly when they will be away from email. Managers can support real breaks by taking their own leave and by reconsidering weekend messages to staff."],"q":[["Why might the writer describe life as busy even when that is not strictly necessary?",["The writer copies the way successful people speak.","The writer wants everyone to give themselves fully to their jobs.","The writer takes pride in having virtually no free time.","The writer expects a packed schedule to ensure good results."],"A","P1","作者把说「忙」和重要人士、得到晋升的人联系在一起，因此在模仿他们的说法。"],["What belief encourages us to associate a heavy workload with prestige?",["A person's standing simply comes from changing social classes.","Putting in effort offers a route to success.","The chance to succeed is always hard to obtain.","High-ranking people are rarely free to relax."],"B","P2","研究把这种判断与社会流动信念联系起来。认为努力能带来成功的人，更容易把忙碌看成地位的标志。"],["What consequence of a culture of constant activity does the recent research point to?",["All workers become trapped in meetings and email.","Roughly a fifth of workers feel obliged to look occupied all the time.","Employees lose their idea of what a fulfilling life means.","It can undermine the well-being of people who are highly invested in their jobs."],"D","P3","约五分之一的高投入员工有职业倦怠风险。比例对应的是倦怠风险。"],["What impression does a message about having poor access to work email give the writer?",["The sender has too much to do to read all their messages.","The sender is challenging normal workplace expectations.","Something beyond the sender’s control is keeping them from working.","The sender is happily making use of time off."],"C","P4","作者认为这种语气听起来像是因为外部条件而无法工作。"],["What is the purpose of the writer’s automatic reply tool?",["To shorten the amount of time employees spend reading messages.","To help staff and their managers take a real break.","To keep managers from mentioning how busy their teams are.","To get everyone to answer work messages more quickly."],"B","P5","工具让使用者明确表示返岗前不查邮件。末段也建议管理者自己休假并鼓励员工休假。"]]},{"date":"2023 年 12 月","set":"第 1 套","title":"Why some employees pay less for air travel","section":"仔细阅读 · 第 2 篇","url":"https://eol.nju.edu.cn/cet4/papers/2023%E5%B9%B412%E6%9C%88%E8%8B%B1%E8%AF%AD%E5%9B%9B%E7%BA%A7%E7%9C%9F%E9%A2%98%20-%20%E7%AC%AC1%E5%A5%97.pdf","key":"https://english-exam.lazynote.cn/cet4/sections/2023-12-1/part3-section-c-2/","start":51,"p":["The price of comparable flights can differ depending on who books them. In a study of corporate travel, women paid less on average, and the purchase date accounted for much of the difference.","The researchers compared employees at the same organizational level who travelled in the same class, controlling for other possible pricing effects. The average difference was $18 per flight, and women tended to book about 1.8 days earlier.","The team looked into several explanations for the different booking habits, including advance planning and the frequency with which employees travelled. When these did not account for the gap, they turned to survey measures of preferences such as patience and attitudes to risk.","One measure proved especially relevant. Employees who feel poorly treated may respond by taking less care with company resources, a pattern called negative reciprocity. Men reported more such behaviour on average. When this variable was included in the analysis, the price gap disappeared. That statistical result does not describe every employee.","Earlier work links negative reciprocity to weaker motivation, poorer morale and culture, and worse outcomes for the employer.","The new research identifies flight purchasing as another situation in which the pattern can show up, with women on average less likely to engage in the behaviour.","For a company that books many trips, a small difference per ticket can accumulate into a substantial expense. The researchers point to earlier bookings as an opportunity for employers to save money."],"q":[["What mostly explained the airfare difference in the follow-up analysis?",["Women typically reserved tickets sooner.","Women selected cheaper services for their flights.","Men were prepared to pay a higher fare.","Women took greater care over corporate funds."],"A","P2","研究者控制岗位和舱位等条件后，指出女性平均提前 1.8 天订票，订票时间解释了大部分价差。"],["What were the researchers trying to explain by examining several hypotheses?",["Why men who fly often bought tickets at the last minute.","Why women made their travel plans earlier.","Why women looked for lower fares.","Why there was a difference in the prices paid by men and women."],"D","P3","作者列举提前规划、出差频率等可能原因，目的是解释导致票价差异的预订习惯。"],["What did the model show once it allowed for negative reciprocity?",["Both sexes were shown to retaliate through their behaviour.","Neither group considered buying late a negative practice.","The difference in ticket costs between the two groups disappeared.","The gap narrowed considerably without disappearing."],"C","P4","纳入这一变量后，统计模型中的票价差异消失，所以选 C。"],["What had previous work shown about this sort of workplace response?",["It hurts the organization more than the individuals involved.","It is a source of divisions between men and women at work.","It can have several damaging effects.","It makes disputes between management and staff more frequent."],"C","P5","以往研究提到员工积极性、绩效、士气和工作文化等多个方面受影响。"],["What practical value does the final paragraph attach to the study?",["It points to a way for employers to achieve substantial savings.","It can directly improve a company’s general business performance.","It shows how to make men adopt women’s booking habits.","It can increase the competitiveness of major international employers."],"A","P7","公司票量大时，单张机票少花 18 美元也会累积成可观的节省。"]]},{"date":"2024 年 6 月","set":"第 1 套","title":"The cost of seeking approval","section":"仔细阅读 · 第 1 篇","url":"https://www.tccu.edu.cn/jcb/2025/0609/c1832a49751/page.htm","key":"https://english-exam.lazynote.cn/cet4/sections/2024-06-1/part3-section-c-1/","start":46,"p":["The writer opens with an idea attributed to Lao Zi: concern about the way other people judge us can limit our independence.","Chasing approval as a way to feel valuable takes substantial energy and achieves little. The author asks why other people's judgments should govern our own view of ourselves.","Wanting affection and caring what effect we have on other people are ordinary parts of social life. The problem begins when outside approval determines how much we value ourselves.","For a young child, parents provide care and help explain how the world works. A child who fears that a parent no longer likes them may also fear losing that care altogether.","With practice, we can supply more of the approval we once expected to get from others. That shift can make people more secure and content, and free up effort spent trying to act like someone else.","The author closes by urging readers to accept themselves and reclaim the ability to shape their own lives."],"q":[["What idea does the writer take from the reference to Lao Zi?",["We should uncover other people's attempts to imprison us.","Making enough effort will still never please anyone.","Depending on other people’s judgments prevents genuine independence.","We owe others exactly as much concern as they show us."],"C","P1","引语用被囚禁来比喻受别人评价牵制，因此对应失去自主。"],["What is the result of treating others’ approval as the basis of personal worth?",["It satisfies our need to be loved.","It makes life tiring and yields little benefit.","It alters our status as social creatures.","It makes our sense of identity clearer."],"B","P2","作者把通过取悦他人建立自我价值描述为低效且令人疲惫。"],["What might be at the root of our desire for approval?",["An urgent wish for contact with other people.","An understanding of how society works.","Knowledge of how it feels to be abandoned.","A fear, formed in childhood, of being left without care."],"D","P4","孩子依赖父母照顾，担心不受喜欢可能意味着会被抛下。"],["What can we gain by learning to give ourselves the approval we seek?",["We can feel happier about our lives.","We can become more capable of holding ourselves back.","More people will express approval of us.","Our ability to imagine things grows stronger."],"A","P5","作者认为，自我认可增强后，人会更有信心、更快乐。"],["What advice comes at the close of the passage?",["Live fully for other people as well as yourself.","Measure your value by what other people think.","Treat your life experiences as valuable resources.","Accept and care about the person you already are."],"D","P6","末段的直接建议是爱自己。A 涉及作者做的说明，D 对应明确的劝告。"]]},{"date":"2024 年 6 月","set":"第 1 套","title":"Learning and the ageing brain","section":"仔细阅读 · 第 2 篇","url":"https://www.tccu.edu.cn/jcb/2025/0609/c1832a49751/page.htm","key":"https://english-exam.lazynote.cn/cet4/sections/2024-06-1/part3-section-c-2/","start":51,"p":["Ageing is often associated with forgetting. Research nevertheless suggests that learning late in life remains possible and may benefit the brain.","In the late 1960s Geoffrey Raisman observed new links developing in damaged rat brain tissue. This offered a clue to the brain's ability to change as it takes in something new.","Brain size typically begins to decline by around four percent per decade from our forties. A smaller volume need not mean slower thought. Experiences and information can still change the functioning brain.","Scientists suspect that building up unfamiliar experiences, facts and skills helps minds stay adaptable. Newly formed pathways may strengthen the system even while total volume falls.","Puzzles and training programs are familiar ways to exercise the mind. Everyday variety, like travelling to the supermarket along a route you seldom take, can also be useful.","Some research finds benefits in later life for those who seek out fresh challenges. A questioning attitude and a wish to know more may also make it easier to do well on cognitive tests.","A 2012 study reported a possible chain of effects: doing reasoning exercises can increase interest in new experiences, and that appetite for novelty can in turn help keep the brain adaptable."],"q":[["What expectation about older people does the writer mention at the start?",["They become wiser with each year.","Their powers of recall gradually decline.","They can gain from continuing their education.","They are likely to develop problems with their mental health."],"B","P1","题目问部分人的看法，开头提到有人将衰老与逐渐健忘联系起来。"],["What wider implication does the passage draw from Raisman’s observation?",["An injury to the brain greatly restricts the ability to learn.","The loss of mental power is slower than most people imagine.","Learning can promote renewal in the brain.","The brain makes fresh connections when faced with changed conditions."],"C","P2","观察到新连接只是研究现象。段末把它进一步联系到学习新事物时大脑能发生变化。"],["Which practice can help preserve brain health as brain volume declines?",["Keep using the usual methods for ordinary tasks.","Try to avoid thinking about whether the mind will stay sharp.","Use older dogs as a model for acquiring skills.","Change how you go about familiar activities."],"D","P5","换条路线去商店是文章给出的例子，说明用新方式处理日常事务也有益。"],["Which trait can help cognitive performance, according to the writer?",["Curiosity and an appetite for knowledge.","A strong wish to score well on a test in later life.","Taking on challenges while avoiding risks.","Greater immunity to serious mental illness."],"A","P6","文章用好奇心和求知欲解释开放性，并指出这种态度可能有助于认知测验表现。"],["What did the study published in 2012 indicate?",["A wish to solve puzzles directly improves logical reasoning.","Number games have an unexpected effect on memory.","An interest in unfamiliar experiences can help the brain renew itself.","Learning new tricks is an activity that ought to extend beyond old dogs."],"C","P7","研究给出的顺序是推理练习提高对新鲜事物的兴趣，后者又有助于大脑更新。"]]},{"date":"2025 年 6 月","set":"第 1 套","title":"Getting young minds into design","section":"信息匹配","url":"https://english-exam.lazynote.cn/cet4/sections/2025-06-1/part3-section-b/","key":"https://cet4-6.xdf.cn/202506/14532239.html","start":36,"matching":true,"p":["Falling participation in school design and technology has raised concerns that Britain could run short of creative skills. The number taking the subject's exams fell by roughly a tenth.","John Kampfner of the Creative Industries Federation warned that some sectors already have too few qualified candidates. He mentioned engineering alongside jobs in animation and special effects.","People in design have questioned whether local talent will be available in future. A toy for sale in London's Design Museum, a simple recycled-material racer powered by an elastic band, might have given them cause for optimism.","The racer was designed by school pupils and won a Design Ventura contest. The event asks teenagers to create an inventive, environmentally responsible product that is practical to sell in the museum shop.","Teacher Hourican brought the competition into his school. Working towards a real product helped connect what the pupils did in class with the way design works outside school.","With movement as the competition theme, pupils created products in teams. The school reviewed the proposals and chose one for the competition.","Teachers have responded well to the project. It gives them a concrete way to show why their subject matters when its place in school is under scrutiny.","Schools register and prepare their projects. Along the way the adults who teach receive workshops and other help, and designers work directly with the teams of pupils.","Ten teams reach the final stage and present their products to judges at the museum, explaining the thinking behind their ideas.","Hourican highlighted the commercial side of the project. The eventual sale meant that his pupils needed to think about price, budgets and attracting customers as well as making their game; profits went to charity.","No fee is charged to participating schools, making the contest accessible to schools with limited budgets.","Interior designer and judge Naomi Cleaver welcomed the contest as a way to make ordinary lessons more lively at a time when schools teach less design.","Ritman Smith noted that some departments are closing. Taking part in Year 9 may prompt pupils to choose the subject when they can select what to study next."],"q":[["Teachers get preparation and assistance, while designers coach the pupils taking part.",null,"H","H","H 段分别说明教师能获得培训和支持，学生由设计师辅导。"],["Seeing the products in the museum shop could reassure designers about Britain’s local talent pipeline.",null,"C","C","C 段先写对本土人才的担忧，再用博物馆商店的玩具说明这些担忧可能缓解。"],["A member of the judging panel thinks the competition makes the regular school curriculum more engaging.",null,"L","L","L 段由评委 Cleaver 评价比赛给学校的常规课程带来的活力。"],["In Britain, the number of pupils taking Design and Technology fell by about one tenth in the previous year.",null,"A","A","A 段报告设计与技术考试人数下降近 10%。"],["Taking part in Year 9 can encourage pupils to choose design technology later on.",null,"M","M","M 段将九年级参与比赛和之后选修该学科联系起来。"],["The project appeals to teachers partly because it demonstrates why design deserves a place in school.",null,"G","G","G 段说比赛受教师欢迎，原因之一是它能证明设计学科的价值。"],["A school can enter the competition without paying a participation fee.",null,"K","K","K 段直接说明学校参加比赛不必付费。"],["The contest asks pupils to invent items that are sustainable and suitable for sale.",null,"D","D","D 段介绍参赛要求：既要有创意和可持续性，也要能实际销售。"],["The participants learn how to handle money and promote the product, along with designing their game.",null,"J","J","J 段解释实际销售让学生除了设计，还要学习预算和营销。"],["An industry federation executive says that engineering jobs are proving hard to fill.",null,"B","B","B 段由创意产业联合会负责人提出，工程领域也有招人困难的问题。"]]}]}</script>
+<script>
+
+"use strict";
+const { vocab, cet } = JSON.parse(document.getElementById("study-data").textContent);
+const host = document.getElementById("module");
+const saveNote = document.getElementById("save-note");
+const storageKey = "english-practice.v1";
+const tabs = [document.getElementById("tab-v"), document.getElementById("tab-r")];
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let state = { tab: 0, unit: 0, passage: 0, progress: {}, originals: {}, originalMode: false };
+let durable = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+  if (saved && typeof saved === "object") {
+    for (const key of Object.keys(state)) {
+      if (typeof saved[key] === typeof state[key] && saved[key] !== null) state[key] = saved[key];
+    }
+  }
+  localStorage.setItem(storageKey, JSON.stringify(state));
+} catch {
+  durable = false;
+}
+state.tab = state.tab === 1 ? 1 : 0;
+if (!vocab[state.unit]) state.unit = 0;
+if (!cet[state.passage]) state.passage = 0;
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    durable = true;
+  } catch {
+    durable = false;
+  }
+  saveNote.textContent = durable
+    ? "答题记录保存在当前浏览器。请用同一浏览器从原位置打开此文件。"
+    : "此浏览器未开放本地存储，关闭或刷新页面会丢失本次记录。";
+}
+function element(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function button(label, onclick, cls) {
+  const el = element("button", cls, label);
+  el.type = "button";
+  el.addEventListener("click", onclick);
+  return el;
+}
+function link(label, url) {
+  const el = element("a", "cue", label);
+  el.href = url;
+  el.target = "_blank";
+  el.rel = "noopener noreferrer";
+  return el;
+}
+function norm(value) {
+  return String(value ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+}
+function isCorrect(value, answer) {
+  const normalized = norm(value);
+  const accepted = answer.endsWith("(s)")
+    ? [answer.slice(0, -3), answer.slice(0, -3) + "s"]
+    : [answer];
+  return normalized !== "" && accepted.some(option => norm(option) === normalized);
+}
+function selectAnswer(options, current, label, update) {
+  const select = element("select");
+  select.setAttribute("aria-label", label);
+  const empty = element("option", "", "请选择");
+  empty.value = "";
+  select.append(empty);
+  for (const [value, label] of options) {
+    const option = element("option", "", label);
+    option.value = value;
+    select.append(option);
+  }
+  select.value = current || "";
+  select.addEventListener("change", () => update(select.value));
+  return select;
+}
+function mainRender(focusId) {
+  host.replaceChildren();
+  for (const [i, tab] of tabs.entries()) {
+    tab.setAttribute("aria-selected", String(i === state.tab));
+    tab.tabIndex = i === state.tab ? 0 : -1;
+  }
+  host.setAttribute("aria-labelledby", tabs[state.tab].id);
+  const isReading = state.tab === 1;
+  const index = isReading ? state.passage : state.unit;
+  const item = isReading ? cet[index] : vocab[index];
+  const key = (isReading ? "r" : "v") + index;
+  const entry = state.progress[key] ??= { answers: {}, checked: false };
+  if (!entry.answers || typeof entry.answers !== "object") entry.answers = {};
+  const picker = element("nav", "picker");
+  picker.setAttribute("aria-label", isReading ? "选择阅读篇目" : "选择教材单元");
+  const items = isReading ? cet : vocab;
+  items.forEach((record, i) => {
+    const label = isReading ? record.date + " · " + record.section : "Unit " + record.unit;
+    const pick = button(label, () => {
+      if (isReading) state.passage = i;
+      else state.unit = i;
+      save();
+      mainRender("pick-" + i);
+    });
+    pick.id = "pick-" + i;
+    pick.setAttribute("aria-current", String(i === index));
+    picker.append(pick);
+  });
+  host.append(picker);
+
+  const bar = element("div", "control");
+  const overview = element("div");
+  const title = isReading ? item.date + " · " + item.set + " · " + item.section : "Unit " + item.unit + " · Text A";
+  const heading = element("h2", "", title);
+  const status = element("div", "status");
+  status.setAttribute("role", "status");
+  overview.append(heading, status);
+  const topActions = element("div", "actions");
+  bar.append(overview, topActions);
+  host.append(bar);
+  const grid = element("div", "layout" + (isReading ? " rc" : ""));
+  const contexts = [];
+  const questionList = [];
+  let highlighted = null;
+  let locateBack = null;
+  let returnAction = null;
+
+  function register(id, answer, explanation, display, target, locate) {
+    const feedback = element("div", "feedback");
+    feedback.hidden = true;
+    target.append(feedback);
+    questionList.push({ id, answer, explanation, display, feedback, locate, target });
+  }
+  function showScore() {
+    const n = questionList.length;
+    const done = questionList.filter(q => norm(entry.answers[q.id])).length;
+    if (!entry.checked) {
+      status.textContent = "已作答 " + done + " / " + n;
+      return;
+    }
+    const correct = questionList.filter(q => isCorrect(entry.answers[q.id], q.answer)).length;
+    status.textContent = (isReading ? "得分 " : "答对 ") + correct + " / " + n
+      + " · 正确率 " + Math.round(correct * 100 / n) + "% · 未答 " + (n - done);
+  }
+  function showFeedback(q) {
+    q.feedback.hidden = !entry.checked;
+    if (!entry.checked) return;
+    const answer = entry.answers[q.id];
+    const right = isCorrect(answer, q.answer);
+    q.feedback.classList.toggle("bad", !right);
+    const label = right ? "正确" : norm(answer) ? "错误" : "未作答";
+    q.feedback.replaceChildren(element("strong", "", label + " · 答案 " + q.display));
+    q.feedback.append(element("div", "", q.explanation));
+    if (q.locate) {
+      q.feedback.append(button("定位 " + q.locate, event => {
+        locateBack = event.currentTarget;
+        if (returnAction) returnAction.hidden = false;
+        if (highlighted) highlighted.classList.remove("focus");
+        highlighted = contexts.find(p => p.dataset.paragraph === q.locate);
+        if (highlighted) {
+          highlighted.classList.add("focus");
+          highlighted.scrollIntoView({ block: "center" });
+          highlighted.focus({ preventScroll: true });
+        }
+      }));
+    }
+  }
+  function update(id, answer) {
+    entry.answers[id] = answer;
+    if (entry.checked) {
+      entry.checked = false;
+      for (const q of questionList) showFeedback(q);
+      if (highlighted) highlighted.classList.remove("focus");
+      if (returnAction) returnAction.hidden = true;
+    }
+    save();
+    showScore();
+  }
+  function grade() {
+    entry.checked = true;
+    for (const q of questionList) showFeedback(q);
+    showScore();
+    save();
+  }
+  function reset() {
+    if (Object.values(entry.answers).some(answer => norm(answer))
+      && !window.confirm(isReading ? "清空本篇作答记录？" : "清空本单元作答记录？")) return;
+    delete state.progress[key];
+    save();
+    mainRender("reset");
+  }
+  const checkLabel = isReading ? "核对答案" : "提交核对";
+  const resetLabel = isReading ? "重置本篇" : "重置本单元";
+  const resetButton = button(resetLabel, reset);
+  resetButton.id = "reset";
+  topActions.append(button(checkLabel, grade, "primary"), resetButton);
+
+  if (!isReading) {
+    const matching = element("section", "panel");
+    matching.append(element("h3", "", "1 · 词义匹配"), element("p", "instruction", item.matchInstruction));
+    const defs = element("ol", "deflist");
+    for (const [letter, definition] of item.definitions) {
+      const row = element("li", "eng");
+      row.append(element("span", "qid", letter), element("span", "", definition));
+      defs.append(row);
+    }
+    matching.append(defs);
+    item.bank.forEach((word, i) => {
+      const id = "m" + i;
+      const row = element("div", "question");
+      const pair = element("div", "matching-row");
+      const label = element("label", "eng");
+      label.htmlFor = id;
+      label.append(element("span", "qid", String(i + 1)), document.createTextNode(word));
+      const select = selectAnswer(item.definitions.map(([letter]) => [letter, letter]), entry.answers[id],
+        "词义匹配第 " + (i + 1) + " 题 " + word, value => update(id, value));
+      select.id = id;
+      pair.append(label, select);
+      row.append(pair);
+      const answer = item.match[i];
+      const definition = item.definitions.find(pair => pair[0] === answer)[1];
+      register(id, answer, word + " 意为「" + item.meanings[i] + "」。", answer + " · " + definition, row);
+      matching.append(row);
+    });
+    const filling = element("section", "panel");
+    filling.append(element("h3", "", "2 · 选词填空"), element("p", "instruction", item.fillInstruction));
+    filling.append(element("p", "instruction", "可输入词库中的词，也可在选择原形后按句意改词形。"));
+    const bank = element("div", "bank");
+    bank.setAttribute("aria-label", "词库");
+    const suggestions = element("datalist");
+    suggestions.id = "word-bank";
+    for (const word of item.bank) {
+      bank.append(element("span", "", word));
+      const option = element("option");
+      option.value = word;
+      suggestions.append(option);
+    }
+    filling.append(bank, suggestions);
+    item.fill.forEach((q, i) => {
+      const id = "f" + i;
+      const row = element("div", "question");
+      const label = element("label", "eng");
+      const [before, after] = q.prompt.split("[[blank]]");
+      const input = element("input", "blank");
+      input.type = "text";
+      input.value = entry.answers[id] || "";
+      input.setAttribute("list", suggestions.id);
+      input.setAttribute("aria-label", "选词填空第 " + (i + 1) + " 题");
+      input.spellcheck = false;
+      input.autocomplete = "off";
+      input.setAttribute("autocapitalize", "off");
+      input.addEventListener("input", () => update(id, input.value));
+      label.append(element("span", "qid", String(i + 1)), document.createTextNode(before), input, document.createTextNode(after));
+      row.append(label);
+      register(id, q.answer, q.explain, q.answer, row);
+      filling.append(row);
+    });
+    grid.append(matching, filling);
+  } else {
+    const note = element("p", "notice", "本页预装英文改写和逐题解析。题号及答案按所链接的真题版本。可打开来源按原卷作答，或粘贴自备的英文原文。");
+    host.append(note);
+    const reading = element("section", "panel reading");
+    reading.setAttribute("aria-label", "阅读区");
+    const questions = element("section", "panel");
+    const hasOriginal = Array.isArray(state.originals[key]);
+    const textType = element("div", "instruction", hasOriginal ? "已导入的英文原文" : "英文段落改写");
+    reading.append(element("h3", "", item.title), textType);
+    const readTools = element("div", "readtools");
+    readTools.append(link("查看真题原文 ↗", item.url), link("出处与答案 ↗", item.key));
+    reading.append(readTools);
+    const paste = element("details", "pastebox");
+    paste.append(element("summary", "quiet", hasOriginal ? "替换或移除已导入原文" : "粘贴原文到左栏"));
+    const help = element("p", "quiet", "粘贴 " + item.p.length + " 个段落，按原卷顺序排列，段落之间留一空行。");
+    const textarea = element("textarea");
+    textarea.setAttribute("aria-label", "粘贴英文原文");
+    textarea.value = hasOriginal ? state.originals[key].join("\n\n") : "";
+    const importStatus = element("p", "quiet");
+    importStatus.setAttribute("role", "status");
+    const importButton = button("显示粘贴的原文", () => {
+      const paragraphs = textarea.value.trim().split(/\r?\n[ \t]*\r?\n+/).map(text => text.trim()).filter(Boolean);
+      if (paragraphs.length !== item.p.length) {
+        importStatus.textContent = "检测到 " + paragraphs.length + " 段，请按原卷检查段落和空行。";
+        return;
+      }
+      state.originals[key] = paragraphs;
+      save();
+      mainRender();
+    });
+    paste.append(help, textarea, importButton, importStatus);
+    if (hasOriginal) {
+      paste.append(button("恢复内置改写", () => {
+        delete state.originals[key];
+        save();
+        mainRender();
+      }));
+    }
+    reading.append(paste);
+    const back = button("返回刚才的题目", () => {
+      if (locateBack) {
+        locateBack.scrollIntoView({ block: "center" });
+        locateBack.focus({ preventScroll: true });
+      }
+    }, "backq");
+    back.hidden = true;
+    returnAction = back;
+    reading.append(back);
+    const paragraphs = hasOriginal ? state.originals[key] : item.p;
+    paragraphs.forEach((body, j) => {
+      const p = element("p");
+      p.dataset.paragraph = item.matching ? letters[j] : "P" + (j + 1);
+      p.id = "paragraph-" + p.dataset.paragraph;
+      p.tabIndex = -1;
+      p.append(element("span", "para-id", p.dataset.paragraph), document.createTextNode(body));
+      reading.append(p);
+      contexts.push(p);
+    });
+
+    questions.append(element("h3", "", "答题区"));
+    const mode = element("label", "mode");
+    const originalToggle = element("input");
+    originalToggle.type = "checkbox";
+    originalToggle.checked = state.originalMode;
+    originalToggle.id = "original-mode";
+    originalToggle.addEventListener("change", () => {
+      state.originalMode = originalToggle.checked;
+      save();
+      mainRender("original-mode");
+    });
+    mode.append(originalToggle, document.createTextNode("按原卷作答，只显示题号与选项字母"));
+    questions.append(mode);
+    if (item.matching) {
+      questions.append(element("p", "instruction", "为每条陈述选择对应段落。段落字母可以重复使用。"));
+    }
+    item.q.forEach(([prompt, options, answer, locate, explain], i) => {
+      const number = item.start + i;
+      const id = "q" + number;
+      const row = element("div", "question");
+      const qText = element("p", "qtext eng");
+      qText.id = id + "-label";
+      qText.append(element("span", "qid", String(number)));
+      if (!state.originalMode) qText.append(document.createTextNode(prompt));
+      row.append(qText);
+      if (item.matching) {
+        row.append(selectAnswer(contexts.map(p => [p.dataset.paragraph, p.dataset.paragraph]),
+          entry.answers[id], "第 " + number + " 题段落", value => update(id, value)));
+      } else {
+        const group = element("div", "choices");
+        group.setAttribute("role", "radiogroup");
+        group.setAttribute("aria-labelledby", qText.id);
+        options.forEach((choice, j) => {
+          const value = letters[j];
+          const label = element("label", "eng");
+          const input = element("input");
+          input.type = "radio";
+          input.name = id;
+          input.value = value;
+          input.checked = entry.answers[id] === value;
+          input.addEventListener("change", () => update(id, value));
+          label.append(input, element("span", "letter", value));
+          if (!state.originalMode) label.append(document.createTextNode(choice));
+          group.append(label);
+        });
+        row.append(group);
+      }
+      register(id, answer, explain, answer, row, locate);
+      questions.append(row);
+    });
+    grid.append(reading, questions);
+  }
+  host.append(grid);
+  const bottom = element("div", "actions bottom-actions");
+  bottom.append(button(checkLabel, () => {
+    grade();
+    bar.scrollIntoView({ block: "start" });
+  }, "primary"));
+  host.append(bottom);
+  for (const q of questionList) showFeedback(q);
+  showScore();
+  if (focusId) document.getElementById(focusId)?.focus();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => {
+    state.tab = i;
+    save();
+    mainRender();
+  });
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - i;
+    tabs[next].click();
+    tabs[next].focus();
+  });
+});
+mainRender();
+save();
+
+</script>
+</body></html>
